@@ -1,0 +1,60 @@
+---
+// Keep the sky in the same position across builds.
+let seed = 2026;
+function random() {
+	seed = (seed * 16807) % 2147483647;
+	return seed / 2147483647;
+}
+
+const layers = Array.from({ length: 6 }, () =>
+	Array.from({ length: 42 }, () => ({
+		x: Math.round(random() * 1000) / 10 + '%',
+		y: Math.round(random() * 1000) / 10 + '%',
+		r: (0.45 + random() ** 4).toFixed(2),
+		opacity: (0.35 + random() * 0.65).toFixed(2),
+	})),
+);
+---
+
+<svg class="hero-stars" aria-hidden="true" width="100%" height="100%">
+	{layers.map((stars, i) => (
+		<g style={`animation-duration:${4 + i * 0.9}s;animation-delay:-${i * 2.3}s`}>
+			{stars.map(({ x, y, r, opacity }) => (
+				<circle cx={x} cy={y} r={r} opacity={opacity} />
+			))}
+		</g>
+	))}
+</svg>
+
+<style>
+	.hero-stars {
+		position: absolute;
+		inset: 0;
+		z-index: -2;
+		pointer-events: none;
+		fill: #edf4ff;
+		mask-image: radial-gradient(ellipse 92% 68% at 64% 45%, black 48%, transparent 86%);
+	}
+	g {
+		opacity: 0.78;
+		animation: starlight ease-in-out infinite alternate;
+	}
+	g:nth-child(even) {
+		fill: #b8c6ff;
+	}
+	g:nth-child(3n) {
+		filter: drop-shadow(0 0 3px #ada1ff);
+	}
+	@keyframes starlight {
+		from { opacity: 0.36; transform: translate(-2px, 2px); }
+		to { opacity: 1; transform: translate(2px, -2px); }
+	}
+	@media (max-width: 767px) {
+		.hero-stars {
+			mask-image: radial-gradient(ellipse 65% 64% at 78% 30%, black, transparent);
+		}
+		circle:nth-child(even) {
+			display: none;
+		}
+	}
+</style>

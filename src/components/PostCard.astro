@@ -15,18 +15,15 @@ const minutes = readingMinutes(post);
 <li class="post-card" data-category={post.data.category}>
 	<a href={`${base}/blog/${encodeURIComponent(post.data.slug ?? post.id)}/`}>
 		<div class="post-meta">
-			<span class="category-badge">{CATEGORY_LABELS[post.data.category]}</span>
-			<span class="meta-dot" aria-hidden="true">
-				·
-			</span>
 			<FormattedDate date={post.data.pubDate} />
-			{minutes && <span class="reading-time">· 약 {minutes}분</span>}
+			<span class="category-badge">{CATEGORY_LABELS[post.data.category]}</span>
+			{minutes && <span class="reading-time">약 {minutes}분</span>}
 			{post.data.draft && <span class="draft-badge">초안</span>}
 		</div>
 		<Heading class="post-title">{post.data.title}</Heading>
 		<p class="post-description">{post.data.description}</p>
 		<span class="post-arrow" aria-hidden="true">
-			↗
+			→
 		</span>
 	</a>
 </li>
